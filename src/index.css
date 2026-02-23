@@ -10,9 +10,19 @@ body {
   overflow: hidden;
   font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
   font-size: 18px;
+  /* prevent elastic scroll on iOS that reveals white background */
+  overscroll-behavior: none;
+  /* use system-level touch behavior for smoother scrolling */
+  -webkit-tap-highlight-color: transparent;
 }
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Cursor blink for typewriter */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 0.5; }
   50% { opacity: 0; }
 }

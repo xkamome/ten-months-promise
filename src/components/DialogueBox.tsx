@@ -45,29 +45,13 @@ const DialogueBox: React.FC<Props> = ({
   };
 
   return (
-    <div
-      onClick={handleClick}
-      style={{
-        position: "absolute",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        background: "linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 100%)",
-        padding: "20px 30px",
-        minHeight: "180px",
-        cursor: "pointer",
-        zIndex: 10,
-        borderTop: "1px solid rgba(255,255,255,0.1)",
-      }}
-    >
+    <div className="dialogue-box" onClick={handleClick}>
       {/* 角色名 */}
       {characterName && (
         <div
+          className="dialogue-character-name"
           style={{
             color: characterColor,
-            fontSize: "22px",
-            fontWeight: "bold",
-            marginBottom: "10px",
             textShadow: `0 0 10px ${characterColor}40`,
           }}
         >
@@ -76,14 +60,7 @@ const DialogueBox: React.FC<Props> = ({
       )}
 
       {/* 對話文字 */}
-      <div
-        style={{
-          color: "#e0e0e0",
-          fontSize: "18px",
-          lineHeight: "1.8",
-          minHeight: "80px",
-        }}
-      >
+      <div className="dialogue-text">
         {displayedText}
         {isTyping && (
           <span style={{ opacity: 0.5, animation: "blink 0.5s infinite" }}>
@@ -94,14 +71,7 @@ const DialogueBox: React.FC<Props> = ({
 
       {/* 提示 */}
       {!isTyping && (
-        <div
-          style={{
-            textAlign: "right",
-            color: "rgba(255,255,255,0.3)",
-            fontSize: "14px",
-            marginTop: "5px",
-          }}
-        >
+        <div className="dialogue-hint">
           {isEnd ? "— END —" : "▼ 點擊繼續"}
         </div>
       )}

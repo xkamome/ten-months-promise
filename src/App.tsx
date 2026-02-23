@@ -7,6 +7,7 @@ import ChoicePanel from "./components/ChoicePanel";
 import VariableDebug from "./components/VariableDebug";
 import type { Choice } from "./data/types";
 import { recordGameStart, recordGameComplete, getGameStats } from "./firebase/analytics";
+import "./responsive.css";
 
 const APP_VERSION = "v0.2.1";
 const APP_DATE = "2026-02-17";
@@ -154,52 +155,20 @@ function App() {
   // ===== 開始畫面 =====
   if (phase === "title") {
     return (
-      <div
-        style={{
-          width: "100vw",
-          height: "100vh",
-          background: "linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: "'Noto Sans TC', sans-serif",
-          cursor: "pointer",
-        }}
-        onClick={handleStart}
-      >
-        <div style={{ color: "rgba(255,255,255,0.15)", fontSize: 16, letterSpacing: 6, marginBottom: 20 }}>
-          互動式文字遊戲
-        </div>
-        <h1 style={{
-          color: "#e0e0e0", fontSize: 42, fontWeight: 300, letterSpacing: 8, marginBottom: 15,
-          textShadow: "0 0 30px rgba(255,255,255,0.1)",
-        }}>
-          十月之約
-        </h1>
-        <div style={{ color: "rgba(255,255,255,0.25)", fontSize: 16, marginBottom: 60 }}>
-          你的每一個選擇，都將影響故事的走向
-        </div>
-        <div style={{
-          color: "rgba(255,255,255,0.4)", fontSize: 17, letterSpacing: 3,
-          animation: "blink 2s infinite",
-        }}>
-          點擊任意處開始
-        </div>
+      <div className="title-screen" onClick={handleStart}>
+        <div className="title-subtitle">互動式文字遊戲</div>
+        <h1 className="title-main">十月之約</h1>
+        <div className="title-tagline">你的每一個選擇，都將影響故事的走向</div>
+        <div className="title-cta">點擊任意處開始</div>
+
         {/* 遊玩次數 */}
         {playCount !== null && (
-          <div style={{
-            position: "absolute", bottom: 40, left: "50%", transform: "translateX(-50%)",
-            color: "rgba(255,255,255,0.2)", fontSize: 13,
-          }}>
+          <div className="title-play-count">
             已有 {playCount} 人體驗過這個故事
           </div>
         )}
         {/* 版本號 */}
-        <div style={{
-          position: "absolute", bottom: 15, right: 20,
-          color: "rgba(255,255,255,0.15)", fontSize: 12,
-        }}>
+        <div className="title-version">
           {APP_VERSION} · {APP_DATE}
         </div>
       </div>
@@ -210,43 +179,23 @@ function App() {
   if (phase === "review") {
     const history = engine.getChoiceHistory();
     return (
-      <div
-        style={{
-          width: "100vw", height: "100vh", overflow: "auto",
-          fontFamily: "'Noto Sans TC', sans-serif", background: "#0a0a0a",
-        }}
-      >
-        <div style={{ maxWidth: 650, margin: "0 auto", padding: "40px 20px" }}>
-          <h2 style={{ color: "#e0e0e0", textAlign: "center", marginBottom: 30, fontWeight: 400 }}>
-            你的選擇歷程
-          </h2>
+      <div className="review-screen">
+        <div className="review-inner">
+          <h2 className="review-title">你的選擇歷程</h2>
           {history.map((record, i) => (
-            <div key={i} style={{
-              background: "rgba(255,255,255,0.05)", borderLeft: "3px solid #3498db",
-              padding: "15px 20px", marginBottom: 15, borderRadius: "0 6px 6px 0",
-            }}>
-              <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 14, marginBottom: 6 }}>
-                {record.checkpoint}
-              </div>
-              <div style={{ color: "#e0e0e0", fontSize: 17, lineHeight: 1.6 }}>
-                {record.choiceText}
-              </div>
+            <div key={i} className="review-record">
+              <div className="review-checkpoint">{record.checkpoint}</div>
+              <div className="review-choice-text">{record.choiceText}</div>
             </div>
           ))}
-          <div style={{
-            marginTop: 30, padding: 20, background: "rgba(255,255,255,0.03)",
-            borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)",
-          }}>
-            <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 15, marginBottom: 8 }}>最終數值</div>
-            <div style={{ color: "#80CBC4", fontSize: 16 }}>
+          <div className="review-stats">
+            <div className="review-stats-label">最終數值</div>
+            <div className="review-stats-value">
               情緒值：{String(variables.emotion)} ／ 風險累積：{String(variables.risk)}
             </div>
           </div>
-          <div style={{ textAlign: "center", marginTop: 30 }}>
-            <button onClick={handleRestart} style={{
-              background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.3)",
-              color: "#e0e0e0", padding: "14px 34px", fontSize: 16, cursor: "pointer", borderRadius: 4,
-            }}>
+          <div className="review-actions">
+            <button onClick={handleRestart} className="review-restart-btn">
               重新開始
             </button>
           </div>
@@ -263,62 +212,52 @@ function App() {
   const showBlackOverlay = phase === "transition";
 
   return (
-    <div
-      style={{
-        width: "100vw", height: "100vh", position: "relative", overflow: "hidden",
-        fontFamily: "'Noto Sans TC', 'Noto Sans JP', sans-serif",
-      }}
-    >
+    <div className="game-screen">
       <BackgroundLayer sceneId={sceneId} />
 
       {/* 淡入淡出遮罩 */}
       <div
         style={{
-          position: "absolute", inset: 0, background: "#000", zIndex: 50, pointerEvents: "none",
+          position: "absolute",
+          inset: 0,
+          background: "#000",
+          zIndex: 50,
+          pointerEvents: "none",
           opacity: fadeClass === "fade-out" || showBlackOverlay ? 1 : 0,
           transition: "opacity 0.8s ease",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
         }}
       >
         {/* 過場文字 */}
         {showBlackOverlay && (
-          <div style={{
-            position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
-          }}>
-            <div style={{
-              color: "rgba(255,255,255,0.5)", fontSize: 26, letterSpacing: 4, fontWeight: 300,
-            }}>
-              {transText}
-            </div>
-          </div>
+          <div className="transition-text">{transText}</div>
         )}
       </div>
 
       {/* 頂部 */}
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 30, padding: "15px 20px 10px" }}>
-        <div style={{
-          color: "rgba(255,255,255,0.5)", fontSize: 15, marginBottom: 8,
-          display: "flex", justifyContent: "space-between",
-        }}>
+      <div className="top-bar">
+        <div className="top-bar-row">
           <span>十月之約</span>
           <span>{scene.scene_name}</span>
         </div>
-        <div style={{ height: 3, background: "rgba(255,255,255,0.1)", borderRadius: 2, overflow: "hidden" }}>
-          <div style={{
-            height: "100%", width: `${progress * 100}%`, borderRadius: 2,
-            background: isEnding ? "rgba(255,255,255,0.4)" : "linear-gradient(90deg, #3498db, #2980b9)",
-            transition: "width 0.8s ease",
-          }} />
+        <div className="progress-track">
+          <div
+            className="progress-fill"
+            style={{
+              width: `${progress * 100}%`,
+              background: isEnding
+                ? "rgba(255,255,255,0.4)"
+                : "linear-gradient(90deg, #3498db, #2980b9)",
+            }}
+          />
         </div>
       </div>
 
       {/* 左上角時間 */}
       {timeLabel[sceneId] && (
-        <div style={{
-          position: "absolute", top: 55, left: 20,
-          color: "rgba(255,255,255,0.35)", fontSize: 24, fontWeight: "bold", letterSpacing: 2, zIndex: 30,
-        }}>
-          {timeLabel[sceneId]}
-        </div>
+        <div className="time-label">{timeLabel[sceneId]}</div>
       )}
 
       <VariableDebug variables={variables} />
@@ -345,29 +284,15 @@ function App() {
       )}
 
       {/* 版本號 */}
-      <div style={{
-        position: "absolute", bottom: 5, right: 10,
-        color: "rgba(255,255,255,0.1)", fontSize: 11, zIndex: 5,
-      }}>
-        {APP_VERSION}
-      </div>
+      <div className="game-version">{APP_VERSION}</div>
 
       {/* 結局按鈕 */}
       {isEnd && phase === "playing" && (
-        <div style={{
-          position: "absolute", bottom: 210, left: "50%", transform: "translateX(-50%)",
-          display: "flex", gap: 15, zIndex: 30,
-        }}>
-          <button onClick={handleShowReview} style={{
-            background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.3)",
-            color: "#e0e0e0", padding: "14px 28px", fontSize: 16, cursor: "pointer", borderRadius: 4,
-          }}>
+        <div className="end-buttons">
+          <button onClick={handleShowReview} className="end-button">
             查看選擇歷程
           </button>
-          <button onClick={handleRestart} style={{
-            background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.3)",
-            color: "#e0e0e0", padding: "14px 28px", fontSize: 16, cursor: "pointer", borderRadius: 4,
-          }}>
+          <button onClick={handleRestart} className="end-button">
             重新開始
           </button>
         </div>
