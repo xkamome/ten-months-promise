@@ -1,0 +1,534 @@
+/* =============================================
+   Responsive Styles for 十月之約 AVG Engine
+   Breakpoints:
+     - Mobile S: 320px (iPhone SE)
+     - Mobile M: 375px (iPhone 14)
+     - Mobile L: 414px (iPhone Plus/Max)
+     - Tablet:   768px
+     - Desktop:  1024px+
+   ============================================= */
+
+/* ---- Title Screen ---- */
+.title-screen {
+  width: 100vw;
+  height: 100dvh; /* dynamic viewport height for mobile browser bar */
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.title-subtitle {
+  color: rgba(255,255,255,0.15);
+  letter-spacing: 6px;
+  margin-bottom: 16px;
+  font-size: clamp(12px, 2.5vw, 16px);
+}
+
+.title-main {
+  color: #e0e0e0;
+  font-weight: 300;
+  letter-spacing: 8px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 30px rgba(255,255,255,0.1);
+  font-size: clamp(28px, 8vw, 52px);
+  text-align: center;
+}
+
+.title-tagline {
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 48px;
+  text-align: center;
+  padding: 0 20px;
+  font-size: clamp(13px, 2.5vw, 16px);
+}
+
+.title-cta {
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 3px;
+  animation: blink 2s infinite;
+  font-size: clamp(14px, 3vw, 17px);
+}
+
+.title-play-count {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.2);
+  white-space: nowrap;
+  font-size: clamp(11px, 2vw, 13px);
+}
+
+.title-version {
+  position: absolute;
+  bottom: 15px;
+  right: 16px;
+  color: rgba(255,255,255,0.15);
+  font-size: clamp(10px, 1.8vw, 12px);
+}
+
+/* ---- Game Screen ---- */
+.game-screen {
+  width: 100vw;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+}
+
+/* ---- Top Bar ---- */
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 12px 16px 8px;
+}
+
+.top-bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+  font-size: clamp(12px, 2.5vw, 15px);
+}
+
+.progress-track {
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s ease;
+}
+
+/* ---- Time Label ---- */
+.time-label {
+  position: absolute;
+  top: 52px;
+  left: 16px;
+  color: rgba(255,255,255,0.35);
+  font-weight: bold;
+  letter-spacing: 2px;
+  z-index: 30;
+  font-size: clamp(16px, 4vw, 24px);
+}
+
+/* ---- Transition overlay text ---- */
+.transition-text {
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 4px;
+  font-weight: 300;
+  text-align: center;
+  padding: 0 20px;
+  font-size: clamp(18px, 4.5vw, 26px);
+}
+
+/* ---- Dialogue Box ---- */
+.dialogue-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 100%);
+  cursor: pointer;
+  z-index: 10;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: clamp(14px, 3vw, 20px) clamp(16px, 4vw, 30px);
+  min-height: clamp(140px, 25vh, 200px);
+}
+
+.dialogue-character-name {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: clamp(17px, 4vw, 22px);
+}
+
+.dialogue-text {
+  color: #e0e0e0;
+  line-height: 1.8;
+  min-height: 60px;
+  font-size: clamp(15px, 3.2vw, 18px);
+}
+
+.dialogue-hint {
+  text-align: right;
+  color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+  font-size: clamp(12px, 2.2vw, 14px);
+}
+
+/* ---- Choice Panel ---- */
+.choice-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 100%);
+  padding: clamp(18px, 4vw, 30px) clamp(16px, 4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2vw, 12px);
+  z-index: 20;
+  min-height: clamp(160px, 28vh, 220px);
+  justify-content: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.choice-label {
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 4px;
+  font-size: clamp(13px, 2.5vw, 16px);
+}
+
+.choice-button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #e0e0e0;
+  cursor: pointer;
+  border-radius: 4px;
+  width: min(80%, 500px);
+  transition: all 0.2s ease;
+  text-align: center;
+  font-family: 'Noto Sans TC', sans-serif;
+  padding: clamp(11px, 2.5vw, 14px) clamp(20px, 5vw, 40px);
+  font-size: clamp(14px, 3vw, 17px);
+  /* touch-friendly: min 44px height */
+  min-height: 44px;
+  /* prevent text from being too small on very narrow screens */
+  line-height: 1.4;
+}
+
+.choice-button:hover,
+.choice-button:focus-visible {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.6);
+  outline: none;
+}
+
+.choice-button:active {
+  background: rgba(255,255,255,0.18);
+}
+
+/* ---- Variable Debug ---- */
+.var-debug {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 6px;
+  color: rgba(255,255,255,0.6);
+  z-index: 30;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: clamp(6px, 1.5vw, 10px) clamp(10px, 2vw, 15px);
+  font-size: clamp(11px, 2vw, 15px);
+}
+
+/* ---- End Buttons ---- */
+.end-buttons {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 30;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 16px;
+  /* default position; overridden per breakpoint */
+  bottom: 210px;
+}
+
+.end-button {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #e0e0e0;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: 'Noto Sans TC', sans-serif;
+  padding: clamp(11px, 2.5vw, 14px) clamp(18px, 4vw, 28px);
+  font-size: clamp(14px, 3vw, 16px);
+  min-height: 44px;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.end-button:hover,
+.end-button:focus-visible {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.6);
+  outline: none;
+}
+
+/* Version badge inside game */
+.game-version {
+  position: absolute;
+  bottom: 5px;
+  right: 10px;
+  color: rgba(255,255,255,0.1);
+  z-index: 5;
+  font-size: clamp(9px, 1.5vw, 11px);
+}
+
+/* ---- Review Screen ---- */
+.review-screen {
+  width: 100vw;
+  height: 100dvh;
+  overflow: auto;
+  font-family: 'Noto Sans TC', sans-serif;
+  background: #0a0a0a;
+}
+
+.review-inner {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 40px) clamp(16px, 4vw, 24px);
+}
+
+.review-title {
+  color: #e0e0e0;
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: 400;
+  font-size: clamp(18px, 4vw, 22px);
+}
+
+.review-record {
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid #3498db;
+  padding: clamp(12px, 3vw, 15px) clamp(14px, 3.5vw, 20px);
+  margin-bottom: 12px;
+  border-radius: 0 6px 6px 0;
+}
+
+.review-checkpoint {
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 5px;
+  font-size: clamp(12px, 2.2vw, 14px);
+}
+
+.review-choice-text {
+  color: #e0e0e0;
+  line-height: 1.6;
+  font-size: clamp(14px, 3vw, 17px);
+}
+
+.review-stats {
+  margin-top: 24px;
+  padding: clamp(14px, 3vw, 20px);
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.review-stats-label {
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 6px;
+  font-size: clamp(12px, 2.2vw, 15px);
+}
+
+.review-stats-value {
+  color: #80CBC4;
+  font-size: clamp(13px, 2.8vw, 16px);
+}
+
+.review-actions {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.review-restart-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #e0e0e0;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: 'Noto Sans TC', sans-serif;
+  padding: clamp(11px, 2.5vw, 14px) clamp(24px, 5vw, 34px);
+  font-size: clamp(14px, 3vw, 16px);
+  min-height: 44px;
+  transition: background 0.2s ease;
+}
+
+.review-restart-btn:hover,
+.review-restart-btn:focus-visible {
+  background: rgba(255,255,255,0.2);
+  outline: none;
+}
+
+/* =============================================
+   Mobile Overrides (max-width: 480px)
+   Covers iPhone SE (320px) through iPhone Max (430px)
+   ============================================= */
+@media (max-width: 480px) {
+  .top-bar {
+    padding: 10px 12px 6px;
+  }
+
+  .time-label {
+    top: 48px;
+    left: 12px;
+  }
+
+  .var-debug {
+    /* on very small screens, hide debug or make it minimal */
+    display: none;
+  }
+
+  .end-buttons {
+    bottom: 170px;
+    gap: 8px;
+  }
+
+  /* wider choice buttons on phones */
+  .choice-button {
+    width: min(92%, 400px);
+  }
+}
+
+/* =============================================
+   Small phones (max-width: 375px, iPhone SE / 8)
+   ============================================= */
+@media (max-width: 375px) {
+  .title-main {
+    letter-spacing: 5px;
+  }
+
+  .end-buttons {
+    bottom: 155px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .end-button {
+    width: min(80%, 280px);
+  }
+}
+
+/* =============================================
+   Tablet (768px – 1023px)
+   ============================================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dialogue-box {
+    max-width: 800px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .choice-panel {
+    max-width: 800px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+}
+
+/* =============================================
+   Desktop (1024px+)
+   ============================================= */
+@media (min-width: 1024px) {
+  .dialogue-box {
+    max-width: 900px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .choice-panel {
+    max-width: 900px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .end-buttons {
+    bottom: 230px;
+  }
+
+  /* show debug on desktop */
+  .var-debug {
+    display: block;
+  }
+}
+
+/* =============================================
+   Wide Desktop (1440px+)
+   ============================================= */
+@media (min-width: 1440px) {
+  .dialogue-box {
+    max-width: 1000px;
+  }
+
+  .choice-panel {
+    max-width: 1000px;
+  }
+}
+
+/* =============================================
+   Landscape mobile (height < 500px)
+   Handles horizontal iPhone orientation
+   ============================================= */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dialogue-box {
+    min-height: unset;
+    padding: 10px clamp(16px, 4vw, 24px);
+  }
+
+  .choice-panel {
+    min-height: unset;
+    padding: 12px clamp(16px, 4vw, 24px);
+    gap: 6px;
+  }
+
+  .top-bar {
+    padding: 6px 12px 4px;
+  }
+
+  .time-label {
+    top: 34px;
+    font-size: 14px;
+  }
+
+  .end-buttons {
+    bottom: 150px;
+  }
+
+  .title-main {
+    font-size: clamp(24px, 6vw, 38px);
+    margin-bottom: 8px;
+  }
+
+  .title-tagline {
+    margin-bottom: 24px;
+  }
+}
